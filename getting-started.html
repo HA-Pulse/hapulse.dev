@@ -70,7 +70,7 @@
 
       <h2 id="requirements">Requirements</h2>
       <ul>
-        <li>Home Assistant <strong>2024.10</strong> or newer.</li>
+        <li>Home Assistant <strong>2026.6</strong> or newer. Older installations stay on HAGHS 2.4.2.</li>
         <li>On Linux hosts that provide <strong>PSI</strong> (Pressure Stall Information), nothing else is needed. Otherwise add the built-in <a href="https://www.home-assistant.io/integrations/systemmonitor/" target="_blank" rel="noopener">System Monitor<span class="sr-only"> (opens in a new tab)</span></a> integration and enable its processor and memory usage entities, which are disabled by default.</li>
         <li>Database size and disk usage are detected automatically. External databases (MariaDB, PostgreSQL) need a size sensor, see <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/configuration.md" target="_blank" rel="noopener">configuration<span class="sr-only"> (opens in a new tab)</span></a>.</li>
       </ul>
@@ -81,7 +81,7 @@
         <li>Open <strong>Settings › Marketplace</strong> and search for <strong>HAGHS</strong>.</li>
         <li>Select <strong>Install</strong>. The setup opens right away, no restart needed.</li>
       </ol>
-      <h3>Home Assistant up to 2026.10 (HACS)</h3>
+      <h3>Home Assistant 2026.6 to 2026.10 (HACS)</h3>
       <ol>
         <li>Open HACS, search for <strong>HAGHS</strong> and download it.</li>
         <li>Restart Home Assistant.</li>
@@ -103,7 +103,7 @@
       <p>A sleeping tablet or a seasonal device should not cost points. Three ways keep an entity out of the score:</p>
       <ol>
         <li><strong>Disable the entity.</strong> Disabled entities never count.</li>
-        <li><strong>Apply an ignore label</strong> to an area, device, entity or update entity. The <code class="inline">haghs_ignore</code> label is created during setup. A label on a device covers all its entities.</li>
+        <li><strong>Apply an ignore label</strong> to an area, device, entity or update entity. The <code class="inline">haghs_ignore</code> label is created during setup. A label on a device covers all its entities; on a parent device (Home Assistant 2026.11 and later) it also covers its child devices, for example every socket of a power strip.</li>
         <li><strong>Use a glob pattern</strong> such as <code class="inline">sensor.docker_*</code> for entities without a unique ID, which cannot carry a label.</li>
       </ol>
       <p>For a vacation mode, <strong>conditional ignore labels</strong> apply only while a helper you choose is on. A zombie is an availability signal, not a deletion list: check an entity's integration and device before you delete it.</p>
@@ -116,13 +116,13 @@
           <figcaption><strong>Lite</strong>, a quick check. <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards/lite.yaml" target="_blank" rel="noopener">lite.yaml<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
         </figure>
         <figure class="pro">
-          <img src="assets/dashboard-pro.png" alt="HAGHS Pro dashboard card with full breakdown, advisor, repairs, updates, stale reporting and zombie list" width="492" height="1587" loading="lazy">
+          <img src="assets/dashboard-pro.png" alt="HAGHS Pro dashboard card with full breakdown, advisor, repairs, updates, stale reporting and zombie list" width="492" height="1747" loading="lazy">
           <figcaption><strong>Pro</strong>, the command center. <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards/pro.yaml" target="_blank" rel="noopener">pro.yaml<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
         </figure>
       </div>
 
       <h2 id="automations">Automations</h2>
-      <p>The score is a normal sensor. This automation sends the advisor text when the score drops below 80:</p>
+      <p>The score is a normal sensor with long-term statistics (since HAGHS 2.5.0), so a statistics graph card can show it beyond the recorder history. This automation sends the advisor text when the score drops below 80:</p>
 <pre class="code boxed"><span class="tok-key">- alias</span>: <span class="tok-str">"HAGHS: health score dropped"</span>
   <span class="tok-key">triggers</span>:
     - <span class="tok-key">trigger</span>: numeric_state
@@ -139,13 +139,14 @@
         <tbody>
           <tr><td>hardware_score</td><td>Hardware pillar, 0–100</td></tr>
           <tr><td>application_score</td><td>Application pillar, 0–100</td></tr>
-          <tr><td>recommendations</td><td>Advisor lines for everything that costs points</td></tr>
+          <tr><td>recommendations</td><td>Advisor lines for everything that costs points or needs a look</td></tr>
           <tr><td>zombie_count</td><td>Entities unavailable or unknown past the grace period</td></tr>
           <tr><td>zombie_reasons</td><td>Why each listed zombie is reported</td></tr>
           <tr><td>pending_updates</td><td>Pending updates, counted after 7 days</td></tr>
           <tr><td>repair_count</td><td>Open repairs counted in the score</td></tr>
           <tr><td>db_size_mb</td><td>Database size in MB</td></tr>
           <tr><td>psi_available</td><td>Whether PSI provides CPU and memory data</td></tr>
+          <tr><td>backup_status</td><td>Backup Health: ok, stale, not_configured, unknown or no_source</td></tr>
         </tbody>
       </table>
       </div>
