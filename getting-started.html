@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting started with HAGHS | HA Pulse</title>
-<meta name="description" content="Install HAGHS from the Home Assistant Marketplace or HACS, set it up, exclude what should not count and add the dashboard cards. Short guide with links to the full documentation.">
+<meta name="description" content="Install HAGHS from the Home Assistant Marketplace or HACS, set it up, open the HAGHS panel and exclude what should not count. Short guide with links to the full documentation.">
 <link rel="canonical" href="https://hapulse.dev/getting-started.html">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HA Pulse">
 <meta property="og:title" content="Getting started with HAGHS">
-<meta property="og:description" content="Install, set up and use the Home Assistant Global Health Score in five minutes.">
+<meta property="og:description" content="Install, set up and use the Home Assistant Global Health Score.">
 <meta property="og:url" content="https://hapulse.dev/getting-started.html">
 <meta property="og:image" content="https://hapulse.dev/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261120">
+<link rel="stylesheet" href="styles.css?v=20261224">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,8 +51,9 @@
         <li><a href="#requirements">Requirements</a></li>
         <li><a href="#install">Installation</a></li>
         <li><a href="#setup">Setup and options</a></li>
+        <li><a href="#panel">The HAGHS panel</a></li>
         <li><a href="#exclude">Excluding entities</a></li>
-        <li><a href="#cards">Dashboard cards</a></li>
+        <li><a href="#cards">Dashboard card</a></li>
         <li><a href="#automations">Automations</a></li>
         <li><a href="#more">Full documentation</a></li>
       </ul>
@@ -61,11 +62,11 @@
     <main id="main" class="docs-main">
       <span class="eyebrow mono">// getting started</span>
       <h1>Getting started</h1>
-      <p class="lead">HAGHS adds one sensor to Home Assistant: a 0–100 health score with the reasons for every missing point. This guide gets you from install to dashboard. Every detail lives in the documentation on GitHub.</p>
+      <p class="lead">HAGHS gives your Home Assistant a 0–100 health score with the reason for every missing point, as a sensor and on its own page for administrators. This guide gets you from install to that page. Every detail lives in the documentation on GitHub.</p>
 
       <div class="callout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
-        <span>HAGHS runs entirely on your Home Assistant. It sends no data anywhere and needs no account.</span>
+        <span>HAGHS runs entirely on your Home Assistant. It sends no data anywhere and needs no account. Updates and backups you start from HAGHS are carried out by Home Assistant itself.</span>
       </div>
 
       <h2 id="requirements">Requirements</h2>
@@ -90,17 +91,26 @@
       <p>Installations made with HACS move to the Marketplace automatically when you update Home Assistant to 2026.11 and keep receiving updates.</p>
 
       <h2 id="setup">Setup and options</h2>
-      <p>The setup asks for a few things, all of which you can change later under <strong>Settings › Devices &amp; Services › HAGHS › Configure</strong>, without a restart:</p>
+      <p>The setup asks for a few things, all of which you can change later without a restart, in the HAGHS panel under <strong>All › Settings</strong> or with the gear of the HAGHS entry under <strong>Settings › Devices &amp; Services</strong>:</p>
       <ul>
         <li><strong>Storage type</strong>: SD card, eMMC or SSD. It sets the disk space thresholds.</li>
         <li><strong>CPU and RAM sensors</strong>: only used when PSI is not available.</li>
         <li><strong>Ignore labels</strong> and <strong>ignore patterns</strong>: see below.</li>
         <li><strong>Database size sensor</strong>: only for external databases.</li>
       </ul>
-      <p>The options also hold the update interval, the zombie grace periods, opt-in stale reporting and the integration entries to exclude from Integration Health. All of them are in <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/configuration.md" target="_blank" rel="noopener">docs/configuration.md<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      <p>The settings also hold the update interval, the grace periods, opt-in stale reporting, backups made outside Home Assistant, the sidebar item and the integration entries to exclude from Integration Health. All of them are in <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/configuration.md" target="_blank" rel="noopener">docs/configuration.md<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+
+      <h2 id="panel">The HAGHS panel</h2>
+      <p>Administrators find <strong>HAGHS</strong> in the sidebar; the page is also at <code class="inline">/haghs</code>. It has three tabs:</p>
+      <ul>
+        <li><strong>Today</strong>: the score and what costs points, grouped into causes. Open a cause to see what happened, what it costs and what uses it, then pick what applies.</li>
+        <li><strong>History</strong>: what moved the score, day by day.</li>
+        <li><strong>All</strong>: every list and measured value, the settings and a report for a forum or an AI assistant.</li>
+      </ul>
+      <p>If something is off on purpose, one tap pauses it until it is back. Ignoring, disabling, deleting, installing and backing up show a preview first and need your confirmation; a delete, an installed update and a backup cannot be undone. The panel is in English and German for now. Every page and action: <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/panel.md" target="_blank" rel="noopener">docs/panel.md<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 
       <h2 id="exclude">Excluding entities</h2>
-      <p>A sleeping tablet or a seasonal device should not cost points. Three ways keep an entity out of the score:</p>
+      <p>A zombie is an entity that stays <code class="inline">unavailable</code> longer than the grace period (5 minutes, battery entities 60). A sleeping tablet or a seasonal device should not cost points. Three ways keep an entity out of the score for good:</p>
       <ol>
         <li><strong>Disable the entity.</strong> Disabled entities never count.</li>
         <li><strong>Apply an ignore label</strong> to an area, device, entity or update entity. The <code class="inline">haghs_ignore</code> label is created during setup. A label on a device covers all its entities; on a parent device (Home Assistant 2026.11 and later) it also covers its child devices, for example every socket of a power strip.</li>
@@ -108,16 +118,12 @@
       </ol>
       <p>For a vacation mode, <strong>conditional ignore labels</strong> apply only while a helper you choose is on. A zombie is an availability signal, not a deletion list: check an entity's integration and device before you delete it.</p>
 
-      <h2 id="cards">Dashboard cards</h2>
-      <p>Two ready-made cards show the score, the breakdown and links to the right settings pages. Open the YAML file, copy its content into a manual card (<em>Edit dashboard › Add card › Manual</em>). Both use <code class="inline">sensor.system_ha_global_health_score</code>; if your sensor has another ID, replace it in the card.</p>
+      <h2 id="cards">Dashboard card</h2>
+      <p>You do not need a card, but there is one: Lite shows the score, the open points and links into the HAGHS panel. Open the YAML file, copy its content into a manual card (<em>Edit dashboard › Add card › Manual</em>). It uses <code class="inline">sensor.system_ha_global_health_score</code>; if your sensor has another ID, replace it in the card. The panel is for administrators, so show the card only to them (visibility condition <em>User</em>).</p>
       <div class="cards-figs">
         <figure>
-          <img src="assets/dashboard-lite.png" alt="HAGHS Lite dashboard card with score gauge, sub-scores and links" width="492" height="403" loading="lazy">
-          <figcaption><strong>Lite</strong>, a quick check. <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards/lite.yaml" target="_blank" rel="noopener">lite.yaml<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
-        </figure>
-        <figure class="pro">
-          <img src="assets/dashboard-pro.png" alt="HAGHS Pro dashboard card with full breakdown, advisor, repairs, updates, stale reporting and zombie list" width="492" height="1747" loading="lazy">
-          <figcaption><strong>Pro</strong>, the command center. <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards/pro.yaml" target="_blank" rel="noopener">pro.yaml<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+          <img src="assets/dashboard-lite.png" alt="HAGHS Lite v1.5 dashboard card with score gauge, sub-scores, status lines and links into the HAGHS panel" width="492" height="439" loading="lazy">
+          <figcaption><strong>Lite</strong> v1.5, a quick check. <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards/lite.yaml" target="_blank" rel="noopener">lite.yaml<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
         </figure>
       </div>
 
@@ -140,23 +146,26 @@
           <tr><td>hardware_score</td><td>Hardware pillar, 0–100</td></tr>
           <tr><td>application_score</td><td>Application pillar, 0–100</td></tr>
           <tr><td>recommendations</td><td>Advisor lines for everything that costs points or needs a look</td></tr>
-          <tr><td>zombie_count</td><td>Entities unavailable or unknown past the grace period</td></tr>
+          <tr><td>zombie_count</td><td>Entities unavailable past the grace period (lights, switches and similar also unknown)</td></tr>
           <tr><td>zombie_reasons</td><td>Why each listed zombie is reported</td></tr>
           <tr><td>pending_updates</td><td>Pending updates, counted after 7 days</td></tr>
           <tr><td>repair_count</td><td>Open repairs counted in the score</td></tr>
           <tr><td>db_size_mb</td><td>Database size in MB</td></tr>
           <tr><td>psi_available</td><td>Whether PSI provides CPU and memory data</td></tr>
-          <tr><td>backup_status</td><td>Backup Health: ok, stale, not_configured, unknown or no_source</td></tr>
+          <tr><td>backup_status</td><td>Backup Health: ok, stale, not_configured, unknown, no_source or user_confirmed</td></tr>
+          <tr><td>score_deductions</td><td>What moved each pillar away from 100, one entry per source with its points</td></tr>
+          <tr><td>recommendation_keys</td><td>The key of each recommendation line, for cards and templates</td></tr>
         </tbody>
       </table>
       </div>
 
       <h2 id="more">Full documentation</h2>
       <ul class="link-list">
+        <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/panel.md" target="_blank" rel="noopener">The HAGHS panel<small>Every page, action and setting</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/scoring.md" target="_blank" rel="noopener">Scoring<small>Every component, threshold and cap</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/configuration.md" target="_blank" rel="noopener">Configuration<small>Options, labels, external databases</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/attributes.md" target="_blank" rel="noopener">Sensor attributes<small>Every attribute with type and meaning</small><span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards.md" target="_blank" rel="noopener">Dashboard cards<small>Lite and Pro in detail</small><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards.md" target="_blank" rel="noopener">Dashboard card<small>Installation, entity ID, what it shows</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/faq.md" target="_blank" rel="noopener">FAQ<small>Common questions with full answers</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/changelog.md" target="_blank" rel="noopener">Changelog<small>A summary of every release</small><span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
@@ -168,8 +177,9 @@
         <li><a href="#requirements">Requirements</a></li>
         <li><a href="#install">Installation</a></li>
         <li><a href="#setup">Setup and options</a></li>
+        <li><a href="#panel">The HAGHS panel</a></li>
         <li><a href="#exclude">Excluding entities</a></li>
-        <li><a href="#cards">Dashboard cards</a></li>
+        <li><a href="#cards">Dashboard card</a></li>
         <li><a href="#automations">Automations</a></li>
         <li><a href="#more">Full documentation</a></li>
       </ul>
