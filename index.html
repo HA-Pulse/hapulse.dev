@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="styles.css?v=20261227">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,7 +30,7 @@
   "name": "HAGHS (Home Assistant Global Health Score)",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Home Assistant",
-  "softwareVersion": "2.6.0",
+  "softwareVersion": "2.6.1",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -66,7 +66,7 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>v2.6.0 · Marketplace &amp; HACS Default</span>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>v2.6.1 · Marketplace &amp; HACS Default</span>
       <h1 style="margin-top: 22px;">A health score for<br>your Home Assistant.</h1>
       <p class="lead"><strong>Is your Home Assistant healthy, and what should you do next? HAGHS answers both, locally.</strong> It checks system load, database size, unavailable entities, updates, repairs, backups and more, gives you one <strong>0–100 score</strong> and names what costs each missing point.</p>
       <div class="hero-ctas">
@@ -196,11 +196,11 @@
         <span class="eyebrow mono">// the haghs panel</span>
         <h2 id="panel-h" style="margin-top: 16px;">It names the cause.<br>You say what applies.</h2>
       </div>
-      <p>Since v2.6.0 HAGHS has its own page in Home Assistant, no card needed. One wall tablet that is off is one line, not 24. Each cause says what happened, what it costs and which automations and dashboards use it.</p>
+      <p>HAGHS has its own page in Home Assistant, no card needed. One wall tablet that is off is one line, not 24. Each cause says what happened, what it costs and which automations and dashboards use it. The check-up asks about them one at a time.</p>
     </div>
     <picture>
       <source media="(max-width: 640px)" srcset="assets/panel-phone.png" width="780" height="1688">
-      <img class="panel-shot" src="assets/panel-today.png" alt="The HAGHS panel: a score of 82, the causes with their points, and the answers for a kitchen tablet that cannot be reached" width="2720" height="1760" loading="lazy">
+      <img class="panel-shot" src="assets/panel-today.png" alt="The HAGHS panel: a score of 79, the check-up, the causes with their points, and the answers for a kitchen tablet that cannot be reached" width="2208" height="2080" loading="lazy">
     </picture>
     <div class="pillars-grid panel-points">
       <div><h3>“It is off on purpose”</h3><p>One tap pauses a cause until it is back. That changes nothing in Home Assistant, and the device counts again by itself.</p></div>
@@ -303,12 +303,18 @@
       <li><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></span>
         <div><div class="trust-val">Marketplace · HACS</div><div class="trust-label">Default repository in both</div></div></li>
       <li><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/></svg></span>
-        <div><div class="trust-val">v2.6.0 · Apache-2.0</div><div class="trust-label">latest release, open licence</div></div></li>
+        <div><div class="trust-val">v2.6.1 · Apache-2.0</div><div class="trust-label">latest release, open licence</div></div></li>
       <li><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
         <div><div class="trust-val">6,000+ installs</div><div class="trust-label">counted by HA's opt-in analytics</div></div></li>
       <li><span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-5 3 10 2-7 2 4 1-2h4"/></svg></span>
         <div><div class="trust-val">PSI-aware</div><div class="trust-label">CPU · RAM · I/O stall time on Linux</div></div></li>
     </ul>
+  </div>
+</section>
+
+<section class="section section-tight compare-line-section" style="padding-top:0" aria-label="HAGHS and Spook">
+  <div class="container">
+    <p class="compare-line">Already using Spook? Here is how HAGHS is different, and how the two fit together. <a href="compare-spook.html">Compare HAGHS and Spook →</a></p>
   </div>
 </section>
 
@@ -322,7 +328,7 @@
         <li class="step"><div><strong>Install</strong><span>Home Assistant 2026.11 and later: <em>Settings › Marketplace</em>, search “HAGHS”, Install. 2026.6 to 2026.10: download HAGHS in HACS and restart Home Assistant.</span></div></li>
         <li class="step"><div><strong>Add the integration</strong><span>With HACS: <em>Settings › Devices &amp; Services › Add Integration</em> › “HAGHS”. The Marketplace opens the setup right away.</span></div></li>
         <li class="step"><div><strong>Follow the setup</strong><span>Storage type, ignore labels and patterns. CPU and RAM sensors are only needed when your host has no PSI. Database size and disk usage are detected automatically.</span></div></li>
-        <li class="step"><div><strong>Open HAGHS in the sidebar</strong><span>Administrators see the score and what costs points. If you like, add the Lite dashboard card; it links into the panel.</span></div></li>
+        <li class="step"><div><strong>Open HAGHS in the sidebar</strong><span>Administrators see the score and what costs points. If you like, add the HAGHS card to your dashboard: <em>Add card</em>, search “HAGHS”.</span></div></li>
       </ol>
       <p style="margin:24px 0 0"><a href="getting-started.html" class="btn btn-secondary">Getting started guide →</a></p>
     </div>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAGHS and Spook | HA Pulse</title>
+<meta name="description" content="How HAGHS, the health score for Home Assistant, differs from Spook and its happiness score, side by side, and how the two fit together.">
+<link rel="canonical" href="https://hapulse.dev/compare-spook.html">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HA Pulse">
+<meta property="og:title" content="HAGHS and Spook">
+<meta property="og:description" content="Where HAGHS is different from Spook, side by side.">
+<meta property="og:url" content="https://hapulse.dev/compare-spook.html">
+<meta property="og:image" content="https://hapulse.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261227">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="./" class="logo" aria-label="HA Pulse, home"><img src="assets/icon-192.png" alt="" width="26" height="26">HA&nbsp;Pulse</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./">Overview</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/tree/main/docs" target="_blank" rel="noopener">Docs<span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/discussions" target="_blank" rel="noopener">Community<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+    <div class="nav-spacer"></div>
+    <div class="nav-cta">
+      <a href="https://github.com/HA-Pulse/home-assistant-global-health-score" class="btn btn-ghost" target="_blank" rel="noopener">GitHub →<span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="getting-started.html#install" class="btn btn-secondary">Install</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="docs-shell compare-shell">
+
+    <main id="main" class="docs-main">
+      <span class="eyebrow mono">// compare</span>
+      <h1>HAGHS and Spook</h1>
+      <p class="lead">As of December 2026: HAGHS 2.6.1 and Spook 6.1.0.</p>
+
+      <p>Spook and HAGHS both give your Home Assistant a score from 0 to 100, and both explain how it is calculated. They come from different directions. Spook is a large toolbox for Home Assistant with hundreds of extras, and since version 6 its happiness score is one part of it. HAGHS has done one thing from its very first version: a health score for your Home Assistant, refined release by release ever since. It watches the health of your system and lets you clean up right where you see the problem.</p>
+
+      <h2 id="short">In short</h2>
+      <p>If you want a toolbox with many extras, Spook is a great choice. If you want a focused health monitor that measures your hardware load and lets you act on zombies, updates and backups in one place, with a preview before it deletes or installs anything, and that runs on Home Assistant from 2026.6 on, HAGHS is built for that.</p>
+
+      <h2 id="side-by-side">Side by side</h2>
+      <div class="table-wrap">
+      <table class="attr-table compare-table">
+        <thead><tr><th scope="col"></th><th scope="col">HAGHS 2.6.1</th><th scope="col">Spook 6.1.0</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td data-label="HAGHS 2.6.1">A health monitor for Home Assistant, nothing else</td><td data-label="Spook 6.1.0">A toolbox with hundreds of extras (actions, helpers, themes, icons, dashboard cards); the happiness score is one part</td></tr>
+          <tr><th scope="row">Score</th><td data-label="HAGHS 2.6.1">0 to 100 from two pillars: hardware 40&nbsp;%, application hygiene 60&nbsp;%, rounded down</td><td data-label="Spook 6.1.0">0 to 100 from six lenses (Configuration, Reliable, Up to date, Recoverable, Secure, System), over 120 checks, rounded down, with a mood</td></tr>
+          <tr><th scope="row">Formula</th><td data-label="HAGHS 2.6.1">Every component, threshold and cap in the docs</td><td data-label="Spook 6.1.0">Explained on spook.boo: three weights (5, 3 and 1) and caps, for example for an outdated Home Assistant, an overdue backup or a low disk</td></tr>
+          <tr><th scope="row">Hardware</th><td data-label="HAGHS 2.6.1">Live load: CPU, RAM and I/O pressure from the Linux kernel (PSI), or your CPU and RAM sensors; disk per storage type; Raspberry Pi under-voltage</td><td data-label="Spook 6.1.0">The System lens checks the machine's condition: disk space and wear, storage files, the recorder database, the Pi power supply, time sync and the Supervisor's health</td></tr>
+          <tr><th scope="row">Zombies and ghosts</th><td data-label="HAGHS 2.6.1">Unavailable entities past a grace period, grouped by integration, device or area</td><td data-label="Spook 6.1.0">Spook finds the ghosts in your Home Assistant, "the things that are still around but no longer there"</td></tr>
+          <tr><th scope="row">What to fix first</th><td data-label="HAGHS 2.6.1">The causes with their points, the biggest first; the check-up asks about them one at a time</td><td data-label="Spook 6.1.0">"What would cheer me up most": the failing check that adds the most, then the rest in that order</td></tr>
+          <tr><th scope="row">Acting on it</th><td data-label="HAGHS 2.6.1">In the panel: pause what is off on purpose until it is back; ignore, disable, delete, install updates and back up after a preview and your confirmation; a delete, an installed update and a backup cannot be undone, the rest can</td><td data-label="Spook 6.1.0">Each finding links to where it is solved (Spook's own repairs, or Home Assistant's Backups, Updates or Repairs); findings can be ignored and checks switched off; where Spook offers to fix something, it asks first</td></tr>
+          <tr><th scope="row">History</th><td data-label="HAGHS 2.6.1">Score history in the panel, up to a year, in plain words: “Kitchen tablet failed”</td><td data-label="Spook 6.1.0">Timeline of what moved the score and why (last 500 moves, up to a year)</td></tr>
+          <tr><th scope="row">On a dashboard</th><td data-label="HAGHS 2.6.1">A card from the card picker, as Today, Arc or Tile</td><td data-label="Spook 6.1.0">A card and a badge, with the ghost in his mood</td></tr>
+          <tr><th scope="row">Data and network</th><td data-label="HAGHS 2.6.1">Fully local, no outbound traffic</td><td data-label="Spook 6.1.0">No account, no cloud and no tracking of its own; it goes online for things you use, for example to check blueprints you imported from an address</td></tr>
+          <tr><th scope="row">Minimum Home Assistant</th><td data-label="HAGHS 2.6.1">2026.6.0</td><td data-label="Spook 6.1.0">2026.12.1</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="which">Which one is for you</h2>
+      <p>Choose HAGHS if you want one place that tells you how healthy your system is right now, including the hardware it runs on, and where you can clean up zombies, install updates and start a backup without leaving the page.</p>
+      <p>Choose Spook if you want a big toolbox with many extras for your whole Home Assistant, and a happiness score as part of it.</p>
+      <p>You don't have to choose. Spook and HAGHS look at your home from different angles.</p>
+      <p>Spook is made by Franck Nijhof (Frenck). It is a great project; this page only explains where HAGHS is different. Spook's own documentation: <a href="https://spook.boo/happiness" target="_blank" rel="noopener">spook.boo<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      <p>Spotted something wrong about Spook? <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/discussions" target="_blank" rel="noopener">Tell us in the HAGHS discussions<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#short">In short</a></li>
+        <li><a href="#side-by-side">Side by side</a></li>
+        <li><a href="#which">Which one is for you</a></li>
+      </ul>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="./" class="logo"><img src="assets/icon-192.png" alt="" width="26" height="26">HA&nbsp;Pulse</a>
+        <p>Home of HAGHS, the open health score for Home Assistant. Not affiliated with Nabu Casa or the Home Assistant project.</p>
+      </div>
+      <div class="footer-col"><h2>Docs</h2>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/scoring.md" target="_blank" rel="noopener">Scoring<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/configuration.md" target="_blank" rel="noopener">Configuration<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/faq.md" target="_blank" rel="noopener">FAQ<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/releases" target="_blank" rel="noopener">Releases<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/changelog.md" target="_blank" rel="noopener">Changelog<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h2>Community</h2>
+        <ul>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/discussions" target="_blank" rel="noopener">Discussions<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/issues" target="_blank" rel="noopener">Report an issue<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.buymeacoffee.com/DN91" target="_blank" rel="noopener">Buy me a coffee<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HA Pulse · HAGHS is licensed under Apache-2.0</span>
+      <span>hapulse.dev · no cookies, no tracking</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

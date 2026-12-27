@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="styles.css?v=20261227">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,14 +103,14 @@
       <h2 id="panel">The HAGHS panel</h2>
       <p>Administrators find <strong>HAGHS</strong> in the sidebar; the page is also at <code class="inline">/haghs</code>. It has three tabs:</p>
       <ul>
-        <li><strong>Today</strong>: the score and what costs points, grouped into causes. Open a cause to see what happened, what it costs and what uses it, then pick what applies.</li>
+        <li><strong>Today</strong>: the score and what costs points, grouped into causes. Open a cause to see what happened, what it costs and what uses it, then pick what applies. The check-up takes you through them one at a time.</li>
         <li><strong>History</strong>: what moved the score, day by day.</li>
         <li><strong>All</strong>: every list and measured value, the settings and a report for a forum or an AI assistant.</li>
       </ul>
-      <p>If something is off on purpose, one tap pauses it until it is back. Ignoring, disabling, deleting, installing and backing up show a preview first and need your confirmation; a delete, an installed update and a backup cannot be undone. The panel is in English and German for now. Every page and action: <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/panel.md" target="_blank" rel="noopener">docs/panel.md<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      <p>If something is off on purpose, one tap pauses it until it is back. Ignoring, disabling, deleting, installing and backing up need confirmation after a preview; ignoring the repairs that only wait for a restart is one tap. A delete, an installed update and a backup cannot be undone. The panel is in English and German for now. Every page and action: <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/panel.md" target="_blank" rel="noopener">docs/panel.md<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 
       <h2 id="exclude">Excluding entities</h2>
-      <p>A zombie is an entity that stays <code class="inline">unavailable</code> longer than the grace period (5 minutes, battery entities 60). A sleeping tablet or a seasonal device should not cost points. Three ways keep an entity out of the score for good:</p>
+      <p>A zombie is an entity that stays <code class="inline">unavailable</code> longer than the grace period (5 minutes, battery entities 60). What already counted before a restart of Home Assistant and is still missing counts again right after it. A sleeping tablet or a seasonal device should not cost points. Three ways keep an entity out of the score for good:</p>
       <ol>
         <li><strong>Disable the entity.</strong> Disabled entities never count.</li>
         <li><strong>Apply an ignore label</strong> to an area, device, entity or update entity. The <code class="inline">haghs_ignore</code> label is created during setup. A label on a device covers all its entities; on a parent device (Home Assistant 2026.11 and later) it also covers its child devices, for example every socket of a power strip.</li>
@@ -119,13 +119,19 @@
       <p>For a vacation mode, <strong>conditional ignore labels</strong> apply only while a helper you choose is on. A zombie is an availability signal, not a deletion list: check an entity's integration and device before you delete it.</p>
 
       <h2 id="cards">Dashboard card</h2>
-      <p>You do not need a card, but there is one: Lite shows the score, the open points and links into the HAGHS panel. Open the YAML file, copy its content into a manual card (<em>Edit dashboard › Add card › Manual</em>). It uses <code class="inline">sensor.system_ha_global_health_score</code>; if your sensor has another ID, replace it in the card. The panel is for administrators, so show the card only to them (visibility condition <em>User</em>).</p>
+      <p>HAGHS brings its own card (since v2.6.1), without any YAML. The panel works without it.</p>
+      <ol>
+        <li>Open your dashboard and choose <strong>Edit dashboard</strong>, then <strong>Add card</strong>.</li>
+        <li>Under <strong>By card</strong> search for <strong>HAGHS</strong>. The preview shows your own score.</li>
+        <li>Choose <strong>Today</strong>, <strong>Arc</strong> or <strong>Tile</strong> and save.</li>
+      </ol>
       <div class="cards-figs">
         <figure>
-          <img src="assets/dashboard-lite.png" alt="HAGHS Lite v1.5 dashboard card with score gauge, sub-scores, status lines and links into the HAGHS panel" width="492" height="439" loading="lazy">
-          <figcaption><strong>Lite</strong> v1.5, a quick check. <a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/v2.6.0/docs/cards/lite.yaml" target="_blank" rel="noopener">lite.yaml<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+          <img src="assets/dashboard-card.png" alt="The HAGHS card as Today, Arc and Tile" width="1632" height="768" loading="lazy">
+          <figcaption>Today, Arc and Tile</figcaption>
         </figure>
       </div>
+      <p>Everyone who may see the score can read the card. Its links into the panel and the check-up button are only there for administrators. A Lite card you copied as YAML keeps working.</p>
 
       <h2 id="automations">Automations</h2>
       <p>The score is a normal sensor with long-term statistics (since HAGHS 2.5.0), so a statistics graph card can show it beyond the recorder history. This automation sends the advisor text when the score drops below 80:</p>
@@ -165,7 +171,7 @@
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/scoring.md" target="_blank" rel="noopener">Scoring<small>Every component, threshold and cap</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/configuration.md" target="_blank" rel="noopener">Configuration<small>Options, labels, external databases</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/attributes.md" target="_blank" rel="noopener">Sensor attributes<small>Every attribute with type and meaning</small><span class="sr-only"> (opens in a new tab)</span></a></li>
-        <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards.md" target="_blank" rel="noopener">Dashboard card<small>Installation, entity ID, what it shows</small><span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/cards.md" target="_blank" rel="noopener">Dashboard card<small>Displays, settings, who sees what</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/faq.md" target="_blank" rel="noopener">FAQ<small>Common questions with full answers</small><span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://github.com/HA-Pulse/home-assistant-global-health-score/blob/main/docs/changelog.md" target="_blank" rel="noopener">Changelog<small>A summary of every release</small><span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
